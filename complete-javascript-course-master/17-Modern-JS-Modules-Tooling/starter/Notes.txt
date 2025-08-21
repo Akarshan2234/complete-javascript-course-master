@@ -1,0 +1,119 @@
+
+### 📦 JavaScript Modules Overview
+
+#### ✅ What Is a Module?
+- A **module** is a file that contains reusable code (functions, variables, classes).
+- Helps split large codebases into **manageable, isolated chunks**.
+- Promotes **encapsulation**, **reusability**, and **maintainability**.
+
+---
+
+### 🔧 Types of Modules
+
+| Type        | Environment     | Syntax Used         | Notes                          |
+|-------------|------------------|----------------------|--------------------------------|
+| ES6 Modules | Browser & Node.js| `import` / `export` | Modern standard                |
+| CommonJS    | Node.js only     | `require` / `module.exports` | Legacy system in Node.js |
+
+---
+
+### 📤 Exporting from a Module
+
+#### Named Export
+```javascript
+// utils.js
+export const add = (a, b) => a + b;
+export const PI = 3.14159;
+
+// ✅ What is NPM?
+// - A tool to install, manage, and share JavaScript packages.
+// - Comes bundled with Node.js installation.
+// - Used for both backend (Node.js) and frontend (React, Vue, etc.) projects.
+
+// ✅ Common Commands
+npm init         // Create a new package.json file
+npm install      // Install all dependencies listed in package.json
+npm install <pkg> // Install a specific package
+npm uninstall <pkg> // Remove a package
+npm update       // Update installed packages
+npm run <script> // Run a script defined in package.json
+
+// ✅ Key Files
+// - package.json: Metadata + dependency list
+// - node_modules/: Folder where packages are installed
+
+import:
+
+    In JavaScript, import is used to bring in code from another module—like functions, variables, or classes—so you can use them in your current file. It’s part of the ES6 module system and helps keep your code organized and reusable.
+
+    To use import, your script must be treated as a module. In HTML:
+    <script type="module" src="main.js"></script>
+
+Top-level await
+
+    Top-level await is a feature introduced in ES2022 that allows you to use the await keyword outside of an async function, directly at the top level of a module. This simplifies asynchronous code by removing the need to wrap logic in an async IIFE or function.
+
+    How It Works
+
+        Only valid in ES modules (type="module" in HTML or .mjs files in Node.js).
+
+        The module behaves like an async function: it pauses execution until the awaited Promise settles.
+
+        Other modules that import it will wait for it to finish before executing.
+
+
+    Gotchas
+    
+        Only works in modules, not regular scripts.
+
+        Can cause blocking behavior if overused or mismanaged.
+
+        Avoid in circular dependencies—can lead to deadlocks.
+
+npm init
+
+
+npm i parcel --save-dev
+
+npx parcel index.html
+
+
+Object.freeze()
+    In JavaScript, Object.freeze() is used to make an object immutable—meaning its properties can’t be changed, added, or removed once frozen.
+
+    Basic Syntax:
+    Object.freeze(obj);
+
+        obj is the object you want to freeze.
+
+        The method returns the same object, now frozen.
+
+    What It Prevents:
+
+        Adding new properties
+
+        Removing existing properties
+
+        Changing property values
+
+        Reconfiguring property descriptors
+
+        Changing the object's prototype
+
+   Example: 
+
+        const user = { name: "Akarshan", role: "developer" };
+        Object.freeze(user);
+
+        user.name = "Rounak";       // ❌ silently fails (or throws in strict mode)
+        user.age = 25;              // ❌ can't add new property
+        delete user.role;           // ❌ can't delete property
+
+        console.log(user);          // { name: "Akarshan", role: "developer" }
+   
+    Important Notes:
+        Object.freeze() is shallow: nested objects are still mutable.
+        To deeply freeze an object, you need to recursively freeze its nested objects.
+
+    Check if an object is frozen:
+        Object.isFrozen(user); // true

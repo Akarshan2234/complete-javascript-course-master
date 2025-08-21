@@ -1,0 +1,80 @@
+| Windows CMD          | macOS (Bash/Zsh)          | Purpose                        |
+|----------------------|---------------------------|--------------------------------|
+| dir                  | ls                        | List files and folders         |
+| cd                   | cd                        | Change directory               |
+| cls                  | clear                     | Clear the terminal             |
+| copy                 | cp                        | Copy files or folders          |
+| del                  | rm                        | Delete files                   |
+| mkdir                | mkdir                     | Create directory               |
+| rmdir                | rmdir                     | Remove directory               |
+| move                 | mv                        | Move or rename files           |
+| type                 | cat                       | Display file contents          |
+| echo                 | echo                      | Output text                    |
+| ping                 | ping                      | Test network connectivity      |
+| ipconfig             | ifconfig / ip a           | Show IP configuration          |
+| tasklist             | ps aux                    | Show running processes         |
+| shutdown             | sudo shutdown -h now      | Shut down system               |
+| start app.exe        | open -a "App Name"        | Launch an application          |
+
+
+cd
+    Moves into the specified folder.(cd foldername)
+
+    To go back a folder: cd ..(cd ../.. for going two folders back)
+
+    To go to root: cd \
+
+To change from one drive to another (say, from C: to D:), just type the drive letter followed by a colon:(D:)
+
+echo
+
+    ✅ Displays: Hello, world!
+    echo Hello, world!
+
+    Create a file with that text:
+    echo Hello, world! > hello.txt
+
+    Show environment variables:
+    echo %USERNAME%
+
+    🚀 Pro Tips
+        🔁 Use >> instead of > to append to a file instead of overwriting:
+        echo Another line >> hello.txt
+
+type nul
+    ✅ Creates filename.txt with zero content (an empty file).
+    type nul > filename.txt
+
+    The type command usually displays file contents.
+
+    nul is a special device that acts like "nothing"—when you type it, you're saying “output nothing into this file.”
+    If you want to create them programmatically, here's a loop version (great for batch scripts):
+    for %f in (akar bankist mapty) do type nul > %f.js
+
+
+type
+    ✅ Outputs the full content of filename.txt right in the terminal.
+
+    Great for reading logs or simple text files without opening Notepad
+
+    type filename.txt
+
+    You can also pipe it:
+    type log.txt | more
+    Shows the file page-by-page if it’s long.
+
+del
+    ✅ Deletes the file filename.txt from the current directory.
+    del filename.txt
+
+rmdir
+    ✅ Deletes folderName, but only if it's empty.
+        rmdir folderName
+    🔧 Common flags:
+
+            /s — removes the folder and its contents
+
+            /q — quiet mode (no confirmation)
+
+        Deletes OldStuff(folder) and everything inside, silently.
+            rmdir /s /q C:\Projects\OldStuff

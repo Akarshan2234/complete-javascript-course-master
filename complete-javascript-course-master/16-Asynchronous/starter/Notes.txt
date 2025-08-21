@@ -1,0 +1,398 @@
+// const request = new XMLHttpRequest();
+// request.open('GET', `https://countries-api-836d.onrender.com/countries/name/${country}`);
+// request.send();
+
+    This is the classic (old-school) way of making an AJAX call using the XMLHttpRequest API, which was introduced way back in the early days of dynamic web development.
+
+🕰️ Why It's Considered "Old"
+
+  It uses event-based callbacks (request.onload, request.onerror)
+
+  It’s verbose and harder to manage for complex flows
+
+  It doesn’t return a Promise, so you can’t use async/await directly
+
+  Error handling is more manual and less intuitive
+
+
+What is Callback Hell ?    
+    Callback Hell —also known as the "Pyramid of Doom"—is a situation in JavaScript where you have deeply nested callbacks, making your code hard to read, maintain, and debug.
+
+🔄 What Causes Callback Hell?
+
+  It happens when you perform multiple asynchronous operations that depend on each other, and you handle them using nested callback functions.
+
+✅ Modern Alternative: fetch()
+
+    The modern way to make AJAX calls is using the fetch() API, which is:
+
+    Promise-based
+
+    Cleaner and more readable
+
+    Compatible with async/await
+
+
+    The fetch() API is the modern way to make HTTP requests in JavaScript. It replaces the older XMLHttpRequest method and provides a cleaner, promise-based interface for working with asynchronous data.
+
+
+🧠 What Is fetch()?
+    A global function available in browsers
+
+    Returns a Promise that resolves to a Response object
+
+    Works with then() or async/await
+
+    Supports all HTTP methods: GET, POST, PUT, DELETE, etc.
+
+### ✅ Advantages of `fetch()` Over `XMLHttpRequest`
+
+| Feature             | `XMLHttpRequest`                        | `fetch()` (Modern)                          |
+|---------------------|------------------------------------------|---------------------------------------------|
+| 🔄 Syntax           | Verbose and callback-based               | Clean, promise-based (supports async/await) |
+| 🧹 Readability      | Nested callbacks (callback hell)         | Flat, readable chaining or async/await      |
+| ❌ Error Handling   | Manual (check `status`, `readyState`)    | Built-in with `.catch()` and `try...catch`  |
+| 📦 Response Parsing | Requires `JSON.parse()` manually         | `.json()` method simplifies parsing         |
+| 📡 Streaming        | Limited                                  | Supports `ReadableStream` for large data    |
+| 🧪 Testability      | Harder to mock in tests                  | Easier to mock with tools like `fetch-mock` |
+| 🧠 Modern Support   | Legacy API                               | Widely supported in modern browsers         |
+| 🔐 CORS Handling    | More complex                             | Simpler with `mode: 'cors'` option          |
+| 🧰 Extensibility    | Less flexible                            | Supports custom headers, credentials, etc.  |
+
+
+
+
+what are promises?
+    A Promise is a JavaScript object that represents the eventual completion (or failure) of an asynchronous operation and its resulting value. It acts as a placeholder for a value that is not yet known but will be available in the future.
+
+    An object that is used as a placeholdar for the future result of an asynchronous operation
+
+🧠 Why Use Promises?
+    To handle asynchronous tasks like API calls, file reads, or timers
+
+    To avoid callback hell
+
+    To write cleaner, more maintainable async code
+
+🔄 Promise States or Promise Lifecycle
+    A Promise has three possible states:
+
+    State          	Description
+
+    pending	: Initial state, operation not completed yet
+    fulfilled	: Operation completed successfully
+    rejected	: Operation failed with an error
+
+
+.then()
+
+    The .then() method is a fundamental part of working with Promises in JavaScript. It allows you to handle the successful resolution of an asynchronous operation.
+
+✅ What .then() Does
+    It registers a callback function to run when a Promise is fulfilled.
+
+    It returns a new Promise, enabling chaining of multiple asynchronous operations.
+
+🧪 Syntax
+
+    promise.then(onFulfilled, onRejected);
+
+    onFulfilled: Function to run when the promise resolves successfully.
+
+    onRejected (optional): Function to run if the promise is rejected.
+
+
+.json()
+
+    In JavaScript, the .json() method is used to parse the body of a Response object (from a fetch() call) into a usable JavaScript object.
+
+🧠 What .json() Does
+    It’s a method on the Response object returned by fetch().
+
+    It reads the response body and parses it as JSON.
+
+    It returns a Promise that resolves to a JavaScript object.
+
+.catch()
+
+    The .catch() method in JavaScript is used to handle errors in Promises. It allows you to define what should happen if a Promise is rejected—for example, due to a failed network request or a thrown error.
+
+
+🧠 What .catch() Does
+
+    It registers a callback function to handle any error that occurs in the Promise chain.
+
+    It’s essentially a shortcut for .then(undefined, onRejected).
+
+✅ Syntax
+
+    promise.catch(onRejected);
+
+    onRejected: A function that receives the error as its argument.
+
+
+console.error()
+
+    The console.error() method in JavaScript is used to log error messages to the browser's console, typically in red text to indicate something went wrong.
+
+
+🧠 What It Does
+Outputs a message at the "error" log level
+
+Helps highlight problems in your code
+
+Often includes a stack trace for debugging
+
+Writes to stderr in Node.js environments (vs. console.log() which writes to stdout)
+
+
+.finally()
+
+    The .finally() method in JavaScript is used with Promises to execute code after the Promise is settled, regardless of whether it was fulfilled or rejected.
+
+✅ What .finally() Does
+    Runs a callback after .then() or .catch(), no matter the outcome.
+
+    Useful for cleanup tasks like hiding loaders, closing connections, etc.
+
+    Returns a new Promise, allowing continued chaining.
+
+
+🧪 Syntax
+
+promise.finally(() => {
+  // Code that runs no matter what
+});
+
+
+how can asynchronous code be executed in anon blocking way , if there is only one thread of execution in the engine?
+
+    🧠 JavaScript Is Single-Threaded — But Not Alone
+    JavaScript itself runs on a single thread — meaning it can only execute one task at a time in the call stack. But it doesn’t work in isolation. It’s backed by the browser environment (or Node.js), which provides Web APIs, callback queues, and the event loop to handle asynchronous tasks.
+
+🔄 The Event Loop: The Real Hero
+
+    The event loop is the mechanism that allows JavaScript to be non-blocking, even with just one thread.
+
+    Here’s how it works:
+
+    Call Stack: Executes synchronous code line by line.
+
+    Web APIs: When async functions like setTimeout, fetch, or addEventListener are called, they’re handed off to the browser’s Web APIs.
+
+    Callback Queue: Once the async task completes (e.g., timer expires, data fetched), its callback is queued.
+
+    Event Loop: Constantly checks if the call stack is empty. If it is, it pushes the next callback from the queue into the stack.
+
+    This way, JavaScript can initiate async tasks, continue executing other code, and return to the async result later — all without blocking the main thread.
+
+🧰 Tools That Enable This
+
+    Web APIs: Handle async tasks outside the JS thread
+
+    Callback Queue: Stores completed async callbacks
+
+    Event Loop: Bridges the queue and the stack
+
+    Promises & async/await: Modern syntax built on this foundation
+    
+
+what is microTask queue ?
+
+    The microtask queue in JavaScript is a special queue used to handle high-priority asynchronous tasks—like Promise callbacks, MutationObserver events, and queueMicrotask() calls—before the browser moves on to lower-priority tasks like rendering or handling user input.
+
+🧠 What Is a Microtask?
+    A microtask is a short, async operation that:
+
+    Runs after the current synchronous code finishes
+
+    Executes before the browser processes the next event loop tick
+
+    Is ideal for quick updates, cleanup, or sequencing logic
+
+🔄 How the Microtask Queue Works
+    You run some synchronous code.
+
+    During that execution, microtasks (like .then() callbacks) are scheduled.
+
+    Once the synchronous code finishes, the event loop checks the microtask queue.
+
+    It runs all microtasks, even if new ones are added during execution.
+
+    Only when the microtask queue is empty does the browser move on to the macrotask queue (e.g., setTimeout, setInterval, UI events).
+
+await
+
+    The await keyword in JavaScript is used to pause the execution of an async function until a Promise is settled—either fulfilled or rejected. It’s like telling JavaScript: “Hold on, I need this result before moving forward.”
+
+🧠 What await Really Does
+
+    It waits for a Promise to resolve and returns its value.
+
+    If the Promise is rejected, it throws the error.
+
+    It can only be used inside an async function or at the top level of a module.
+
+🔍 Behind the Scenes
+
+    Even though await pauses the function, it does not block the main thread. The JavaScript engine continues running other tasks while it waits—thanks to the event loop and microtask queue.
+
+### ✅ Benefits of Using `await` in JavaScript
+
+| Feature               | Benefit                                                   |
+|------------------------|------------------------------------------------------------|
+| 🧹 Cleaner Syntax      | Avoids `.then()` chaining; makes asynchronous code easier to write and read |
+| 🧠 Easier Debugging    | Stack traces are clearer and more linear                   |
+| 🛡️ Better Error Handling | Enables `try...catch` blocks for handling errors like synchronous code |
+| 🚫 Avoids Callback Hell | Flattens nested async logic; improves maintainability      |
+| 🤝 Improved Readability | Code execution appears sequential, matching logical flow  |
+| 🔄 Predictable Execution| Ensures sequential execution when multiple async tasks rely on each other |
+
+🧪 Example
+
+async function getData() {
+  const response = await fetch('https://api.example.com/data');
+  const data = await response.json();
+  console.log(data);
+}
+
+
+
+async
+
+    The async keyword in JavaScript is used to define a function that always returns a Promise, allowing you to write asynchronous code that looks and behaves like synchronous code.
+
+🧠 What Does async Do?
+
+    Marks a function as asynchronous
+
+    Automatically wraps return values in a Promise
+
+    Enables the use of await inside the function to pause execution until a Promise resolves
+
+🧪 Syntax
+
+async function myFunction() {
+  return "Hello";
+}
+
+
+Async/await is one of the most powerful and elegant features in modern JavaScript—it lets you write asynchronous code that looks and behaves like synchronous code.
+
+async/await is often described as syntactic sugar over Promises, because it doesn't introduce new behavior—it simply makes working with Promises cleaner and easier to read.
+
+
+
+🧠 What Is an IIFE?
+    An IIFE(Immediately Invoked Function Expression) is a function expression that runs immediately after it’s created. It looks like this:
+
+
+(function () {
+  const message = "This runs instantly!";
+  console.log(message);
+})();
+
+Or with an arrow function:
+
+(() => {
+  console.log("IIFE with arrow function");
+})();
+
+
+### 🔗 JavaScript `Promise.all()` Explained
+
+#### ✅ What It Does
+- Takes an **array (or iterable)** of Promises.
+- Returns a **single Promise** that:
+  - ✅ Resolves when **all input Promises resolve**.
+  - ❌ Rejects immediately if **any input Promise rejects**.
+
+#### 🧪 Syntax
+```javascript
+Promise.all([promise1, promise2, promise3])
+  .then(results => {
+    // results is an array of resolved values
+  })
+  .catch(error => {
+    // error from the first rejected promise
+  });
+
+Promise.race()
+
+    Promise.race() is a JavaScript method that lets multiple Promises compete—and returns a new Promise that settles as soon as the first one does, whether it’s fulfilled or rejected.
+
+🏁 What It Does
+
+    Takes an iterable of Promises (usually an array).
+
+    Returns a Promise that settles with the value or error of the first settled Promise.
+
+    Ignores the results of the other Promises once one settles.
+
+🧪 Syntax
+
+    Promise.race([promise1, promise2, promise3])
+    .then(result => console.log(result))
+    .catch(error => console.error(error));
+    
+
+*Note- 
+
+new Promise(function (_, reject) {
+  reject("Something went wrong");
+});
+
+The underscore (_) is being used as a throwaway variable—a placeholder for the resolve function that’s intentionally ignored. This is totally valid in JavaScript, even though _ doesn’t have any special meaning in the language itself.
+
+🧠 Why Use _ Here?
+    The Promise constructor always provides two parameters: resolve and reject.
+
+    If you only care about rejecting the Promise, you can ignore resolve.
+
+    Using _ signals to readers: “I know this exists, but I’m not using it.”
+
+
+### 🧘 JavaScript `Promise.allSettled()` Explained
+
+#### ✅ What It Does
+- Accepts an **array (or iterable)** of Promises.
+- Returns a **single Promise** that resolves **after all input Promises settle**—whether fulfilled or rejected.
+- Provides a **full report** of each Promise’s outcome.
+
+#### 🧪 Syntax
+```javascript
+Promise.allSettled([promise1, promise2, promise3])
+  .then(results => {
+    results.forEach(result => {
+      if (result.status === "fulfilled") {
+        console.log("✅", result.value);
+      } else {
+        console.error("❌", result.reason);
+      }
+    });
+  });
+
+
+### 🏁 JavaScript `Promise.any()` Explained
+
+#### ✅ What It Does
+- Accepts an **array (or iterable)** of Promises.
+- Returns a **single Promise** that:
+  - ✅ Resolves with the **first fulfilled** Promise.
+  - ❌ Rejects only if **all Promises reject**, using an `AggregateError`.
+
+#### 🧪 Syntax
+```javascript
+Promise.any([promise1, promise2, promise3])
+  .then(result => console.log("✅", result))
+  .catch(error => console.error("❌", error));
+
+### 📊 JavaScript Promise Methods Comparison
+
+| Method                 | Resolves When...            | Rejects When...              | Result Type                            |
+|------------------------|-----------------------------|-------------------------------|----------------------------------------|
+| `Promise.all()`        | ✅ All Promises fulfill      | ❌ Any Promise rejects         | Array of fulfilled values              |
+| `Promise.race()`       | ✅ First Promise settles     | ❌ First Promise settles       | Single value or error                  |
+| `Promise.any()`        | ✅ First Promise fulfills    | ❌ All Promises reject         | Single fulfilled value or AggregateError |
+| `Promise.allSettled()` | ✅ All Promises settle       | ❌ Never (always resolves)     | Array of status objects (`fulfilled` / `rejected`) |
+
